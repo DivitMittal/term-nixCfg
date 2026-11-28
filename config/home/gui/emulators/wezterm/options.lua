@@ -2,6 +2,26 @@ return function(wezterm, config)
   config.term = "wezterm"
   config.enable_kitty_graphics = true
 
+  -- Only native Windows can start a local WSL session.
+  if wezterm.target_triple:find("windows", 1, true) then
+    config.wsl_domains = {
+      {
+        name = "WSL",
+        username = "vanee",
+      },
+    }
+    config.default_domain = "WSL"
+  end
+
+  -- Connect to L2 when it is booted into Windows.
+  config.ssh_domains = {
+    {
+      name = "L2W",
+      host_address = "192.168.2.6",
+      username = "vanee",
+    },
+  }
+
   -- font
   config.font = wezterm.font "CaskaydiaCove Nerd Font Mono"
   config.font_size = 20
