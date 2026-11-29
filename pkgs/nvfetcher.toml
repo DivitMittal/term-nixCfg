@@ -29,3 +29,11 @@ fetch.github = "dcolinmorgan/herdr-remote"
 [herdr-splits]
 src.git = "https://github.com/lmilojevicc/herdr-splits.nvim"
 fetch.github = "lmilojevicc/herdr-splits.nvim"
+
+# Rex terminal (superlogical) preview channel. Version tracks the Sparkle
+# appcast build ("0.1.0-2181"); the versioned DMG is the immutable twin of
+# .../download/rex-app/preview/latest.dmg. Packaged in pkgs/darwin/rex-bin.
+[rex]
+src.webpage = "https://blob.superlogical.com/public/rex-app/preview/appcast.xml"
+src.regex = 'Rex-(\d+\.\d+\.\d+-\d+)\.dmg'
+fetch.url = "https://blob.superlogical.com/public/rex-app/preview/Rex-$ver.dmg"

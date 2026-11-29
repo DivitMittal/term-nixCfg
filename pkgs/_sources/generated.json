@@ -41,6 +41,21 @@
         },
         "version": "4556fc0e7d4895fd8c86a1727dd9104c39e6e7d4"
     },
+    "rex": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "rex",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-T8jTPn+5cV8XtYMXzIrueqAu3+Uavn4Scv7DyMR2rb0=",
+            "type": "url",
+            "url": "https://blob.superlogical.com/public/rex-app/preview/Rex-0.1.0-2181.dmg"
+        },
+        "version": "0.1.0-2181"
+    },
     "tmux-fzf": {
         "cargoLock": null,
         "date": "2026-10-17",

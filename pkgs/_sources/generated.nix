@@ -27,6 +27,14 @@
     };
     date = "2026-11-11";
   };
+  rex = {
+    pname = "rex";
+    version = "0.1.0-2181";
+    src = fetchurl {
+      url = "https://blob.superlogical.com/public/rex-app/preview/Rex-0.1.0-2181.dmg";
+      sha256 = "sha256-T8jTPn+5cV8XtYMXzIrueqAu3+Uavn4Scv7DyMR2rb0=";
+    };
+  };
   tmux-fzf = {
     pname = "tmux-fzf";
     version = "2839d6bd0e13b7c5e385e131e4c217917fa73555";
