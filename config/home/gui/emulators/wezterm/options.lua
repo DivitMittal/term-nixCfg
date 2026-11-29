@@ -39,17 +39,17 @@ return function(wezterm, config)
   -- WSL domain: local WSL2 NixOS distro on this MacBook.
   config.wsl_domains = {
     {
-      name = "WSL";
-      username = "vanee";
+      name = "WSL",
+      username = "vanee",
     },
   }
 
   -- SSH domain: L2W when this MacBook is in Windows boot.
   config.ssh_domains = {
     {
-      name = "L2W";
-      host_address = "192.168.2.6";
-      username = "vanee";
+      name = "L2W",
+      host_address = "192.168.2.6",
+      username = "vanee",
     },
   }
 
