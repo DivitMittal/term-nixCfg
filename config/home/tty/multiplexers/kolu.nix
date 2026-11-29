@@ -11,7 +11,7 @@ in {
   services.kolu = lib.mkIf (koluPkgs != null) {
     enable = true;
     # kolu isn't in nixpkgs — pull the binary from the flake input. Use termInputs
-    # (not inputs) so OS-nixCfg's extraSpecialArgs.inputs doesn't shadow it.
+    # (not inputs) so infra-nixCfg's extraSpecialArgs.inputs doesn't shadow it.
     package = koluPkgs.koluBin;
   };
 }

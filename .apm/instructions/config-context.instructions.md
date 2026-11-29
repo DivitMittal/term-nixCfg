@@ -21,7 +21,7 @@ config/
 
 **File enumeration**: Lua files are linked individually, not via a recursive symlink. The `weztermFiles` list must include every file from `emulators/wezterm/` that should appear in `$XDG_CONFIG_HOME/wezterm/`. Adding a new Lua module without updating this list means it won't be installed.
 
-**Color scheme rendering**: `cyberpunk.toml` is generated at home-manager activation time from `OS-nixCfg/lib/palette.nix` (base16). The `hex` helper maps base16 slot names to hex strings. The TOML is written to `$XDG_CONFIG_HOME/wezterm/colors/cyberpunk.toml` and auto-loaded by WezTerm.
+**Color scheme rendering**: `cyberpunk.toml` is generated at home-manager activation time from `infra-nixCfg/lib/palette.nix` (base16). The `hex` helper maps base16 slot names to hex strings. The TOML is written to `$XDG_CONFIG_HOME/wezterm/colors/cyberpunk.toml` and auto-loaded by WezTerm.
 
 On macOS, WezTerm is sourced from `pkgs.brewCasks.wezterm` (Homebrew cask); on Linux it uses `pkgs.wezterm`. Only `pkgs.wezterm.terminfo` is installed system-wide in either case.
 

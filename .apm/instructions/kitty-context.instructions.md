@@ -24,4 +24,4 @@ applyTo: "emulators/kitty/**"
 
 The active theme sits between `# BEGIN_KITTY_THEME` / `# END_KITTY_THEME` markers at the bottom of `kitty.conf`. To change theme: `kitty +kitten themes` (rewrites `current-theme.conf` and updates the markers). Do not manually edit `current-theme.conf`.
 
-Kitty's color scheme is **not** derived from `OS-nixCfg/lib/palette.nix` — it is managed independently from WezTerm's `cyberpunk` scheme.
+Kitty's color scheme is **not** derived from `infra-nixCfg/lib/palette.nix` — it is managed independently from WezTerm's `cyberpunk` scheme.

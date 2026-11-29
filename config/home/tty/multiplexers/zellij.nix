@@ -7,7 +7,7 @@
   sources = pkgs.callPackage ../../../../pkgs/_sources/generated.nix {};
 
   # Render a zellij theme from the same base16 palette that powers
-  # wezterm/colors/cyberpunk.toml (home/wezterm.nix) and OS-nixCfg.
+  # wezterm/colors/cyberpunk.toml (home/wezterm.nix) and infra-nixCfg.
   # Zellij's theme parser only accepts RGB triplets or `#RGB`/`#RRGGBB` —
   # no alpha channel — so "transparency" here is achieved by routing
   # every chrome background to `base00` (pitch black), which matches
