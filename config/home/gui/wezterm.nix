@@ -100,12 +100,12 @@ in {
           # Wezterm autoloads color schemes from $XDG_CONFIG_HOME/wezterm/colors/*.toml.
           # Referenced by `config.color_scheme = "cyberpunk"` in options.lua.
           # NOTE: window opacity is mirrored in upstream options.lua; keep it in
-          # sync with OS-nixCfg lib/palette.nix `opacity.terminal` (currently 0.85).
+          # sync with infra-nixCfg lib/palette.nix `opacity.terminal` (currently 0.85).
           "wezterm/colors/cyberpunk.toml".text = cyberpunkToml;
         };
     }
 
-    ## Homebrew comes from the consumer's home-manager-brew module (OS-nixCfg's
+    ## Homebrew comes from the consumer's home-manager-brew module (infra-nixCfg's
     ## common/home/brew.nix); skip it when that module isn't imported
     (lib.optionalAttrs (options ? homebrew.casks) {
       homebrew.casks = lib.mkIf isDarwin ["wezterm@nightly"];

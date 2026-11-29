@@ -24,7 +24,7 @@
 </div>
 
 ---
-This repository manages terminal emulator and multiplexer configurations as a [Nix flake](https://nixos.wiki/wiki/Flakes), consumed by [OS-nixCfg](https://github.com/DivitMittal/OS-nixCfg) via home-manager.
+This repository manages terminal emulator and multiplexer configurations as a [Nix flake](https://nixos.wiki/wiki/Flakes), consumed by [infra-nixCfg](https://github.com/DivitMittal/infra-nixCfg) via home-manager.
 
 ## Contents
 
@@ -53,4 +53,4 @@ Context files (`AGENTS.md`, `CLAUDE.md`) are generated — not committed. Run `a
 
 ## Related Repositories
 
-- [DivitMittal/OS-nixCfg](https://github.com/DivitMittal/OS-nixCfg): Main Nix configurations repository
+- [DivitMittal/infra-nixCfg](https://github.com/DivitMittal/infra-nixCfg): Main Nix configurations repository

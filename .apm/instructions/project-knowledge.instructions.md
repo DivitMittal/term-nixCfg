@@ -42,11 +42,11 @@ emulators/
 
 ### How emulator files reach the system
 
-`config/home/wezterm.nix` explicitly enumerates each Lua filename and maps it to `xdg.configFile."wezterm/<file>"`. It also renders a `colors/cyberpunk.toml` at build time from the shared color palette imported from `OS-nixCfg`. The Lua files themselves are **not** installed via a recursive symlink — each must be listed in the `weztermFiles` list in that module when a new file is added.
+`config/home/wezterm.nix` explicitly enumerates each Lua filename and maps it to `xdg.configFile."wezterm/<file>"`. It also renders a `colors/cyberpunk.toml` at build time from the shared color palette imported from `infra-nixCfg`. The Lua files themselves are **not** installed via a recursive symlink — each must be listed in the `weztermFiles` list in that module when a new file is added.
 
 ### Color scheme coupling
 
-WezTerm's `cyberpunk` color scheme and the `window_background_opacity` value in `emulators/wezterm/options.lua` are derived from `OS-nixCfg/lib/palette.nix`. If opacity changes, update **both** `options.lua` (`config.window_background_opacity`) and the palette. The TOML is rendered automatically by home-manager; never edit `colors/cyberpunk.toml` manually.
+WezTerm's `cyberpunk` color scheme and the `window_background_opacity` value in `emulators/wezterm/options.lua` are derived from `infra-nixCfg/lib/palette.nix`. If opacity changes, update **both** `options.lua` (`config.window_background_opacity`) and the palette. The TOML is rendered automatically by home-manager; never edit `colors/cyberpunk.toml` manually.
 
 Kitty's theme is included via `include current-theme.conf` at the bottom of `kitty.conf`. The active theme name is annotated with `# BEGIN_KITTY_THEME / # END_KITTY_THEME` markers.
 
@@ -60,4 +60,4 @@ tmux, zellij, and screen are managed as home-manager modules under `config/home/
 
 ## Related Repository
 
-[DivitMittal/OS-nixCfg](https://github.com/DivitMittal/OS-nixCfg) — provides the base16 color palette (`lib/palette.nix`) used by WezTerm's `cyberpunk` color scheme.
+[DivitMittal/infra-nixCfg](https://github.com/DivitMittal/infra-nixCfg) — provides the base16 color palette (`lib/palette.nix`) used by WezTerm's `cyberpunk` color scheme.

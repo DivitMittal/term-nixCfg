@@ -36,7 +36,7 @@
   '';
 in {
   programs.kitty = {
-    # Off by default — enable per-host in the consumer (OS-nixCfg). Only wezterm
+    # Off by default — enable per-host in the consumer (infra-nixCfg). Only wezterm
     # is enabled out of the box; kitty & ghostty are kept in sync but opt-in.
     enable = lib.mkDefault false;
     package = pkgs.kitty;
