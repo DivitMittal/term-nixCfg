@@ -30,13 +30,22 @@ This repository manages terminal emulator and multiplexer configurations as a [N
 
 | Directory | Description |
 |---|---|
-| `emulators/wezterm/` | Pure-Lua [WezTerm](https://github.com/wez/wezterm) config (font, bindings, smart-splits, tabline) |
-| `emulators/kitty/` | [Kitty](https://github.com/kovidgoyal/kitty) config and custom theme |
-| `config/` | home-manager modules that install the above into `$XDG_CONFIG_HOME` |
-| `flake/` | Dev environment, formatters, pre-commit hooks, and CI actions |
-| `pkgs/` | nvfetcher-managed external package sources |
+| `config/home/gui/emulators/wezterm/` | Pure-Lua [WezTerm](https://github.com/wez/wezterm) config (font, bindings, smart-splits, tabline) |
+| `config/home/gui/emulators/kitty/` | [Kitty](https://github.com/kovidgoyal/kitty) config and custom theme |
+| `config/home/gui/emulators/rex/` | Lua [Rex](https://superlogical.com) client config (`init.lua` keybindings for panes, tabs, and sessions) |
+| `config/` | home-manager modules that install emulator and multiplexer configs into `$XDG_CONFIG_HOME` |
+| `flake/` | Dev environment, formatters, pre-commit hooks, packages, and CI actions |
+| `pkgs/` | nvfetcher-managed external package sources and macOS binary packages (`pkgs/darwin/rex-bin/`) |
 
 Multiplexers managed: **tmux** (native home-manager), **zellij**, **screen**.
+
+## Rex (macOS)
+
+[Rex](https://superlogical.com) is packaged and configured for Darwin (`isDarwin`) in the `gui` home-manager profile:
+
+- **Package (`pkgs/darwin/rex-bin/`)**: Unpacks the signed universal (`x86_64` + `arm64`) preview DMG via `7zz`, installs `Rex.app`, and exposes the bundled `rex` server/CLI binary at `$out/bin/rex`. Also exported as `packages.<darwin>.rex-bin`.
+- **Source updates**: `pkgs/nvfetcher.toml` tracks the Rex preview Sparkle appcast; run `pkgs-update` in the devshell to refresh `pkgs/_sources/`.
+- **Module (`config/home/gui/rex.nix`)**: Exposes `termNixCfg.rex` (`enable` defaults to `true`, `package` defaults to `pkgs/darwin/rex-bin`, and `agentConfig` appends optional Lua to `$XDG_CONFIG_HOME/rex/init.lua` after `config/home/gui/emulators/rex/init.lua`).
 
 ## Development
 
