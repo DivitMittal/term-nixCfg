@@ -40,6 +40,28 @@ in {
       '';
     };
 
+    hosts = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.submodule {
+        options = {
+          endpoints = lib.mkOption {
+            type = with lib.types; coercedTo str lib.singleton (nonEmptyListOf str);
+            description = "Endpoints tried in order, e.g. `ssh://[user@]host[:port]` or `unix:///path`.";
+          };
+          icon = lib.mkOption {
+            type = with lib.types; nullOr str;
+            default = null;
+            description = "Icon shown next to the host.";
+          };
+        };
+      });
+      default = {};
+      example = lib.literalExpression ''{ T1.endpoints = "ssh://T1"; }'';
+      description = ''
+        Remote Rex servers, declared with `rex.host` in init.lua. The attribute
+        name is the label used with `rex -S <label>`.
+      '';
+    };
+
     agentConfig = lib.mkOption {
       type = lib.types.lines;
       default = "";
@@ -55,6 +77,12 @@ in {
 
     xdg.configFile."rex/init.lua".text = lib.concatStringsSep "\n" [
       (builtins.readFile ./emulators/rex/init.lua)
+      (lib.concatMapAttrsStringSep "\n" (label: host: "rex.host ${lib.generators.toLua {} ({
+          inherit label;
+          inherit (host) endpoints;
+        }
+        // lib.optionalAttrs (host.icon != null) {inherit (host) icon;})}")
+      cfg.hosts)
       cfg.agentConfig
     ];
   };
