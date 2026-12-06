@@ -17,7 +17,7 @@ return function(wezterm, config)
   config.ssh_domains = {
     {
       name = "L2W",
-      host_address = "192.168.2.6",
+      remote_address = "192.168.2.6",
       username = "vanee",
     },
   }
