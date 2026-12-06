@@ -29,10 +29,10 @@
   };
   rex = {
     pname = "rex";
-    version = "0.1.0-2181";
+    version = "1.0.1-2304";
     src = fetchurl {
-      url = "https://blob.superlogical.com/public/rex-app/preview/Rex-0.1.0-2181.dmg";
-      sha256 = "sha256-T8jTPn+5cV8XtYMXzIrueqAu3+Uavn4Scv7DyMR2rb0=";
+      url = "https://blob.superlogical.com/public/rex-app/preview/Rex-1.0.1-2304.dmg";
+      sha256 = "sha256-XANjD+gN7QxCO6Ou9NhgYYR7Ww4fzCKK17uXty92rmw=";
     };
   };
   tmux-fzf = {

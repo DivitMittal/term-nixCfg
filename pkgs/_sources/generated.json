@@ -50,11 +50,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-T8jTPn+5cV8XtYMXzIrueqAu3+Uavn4Scv7DyMR2rb0=",
+            "sha256": "sha256-XANjD+gN7QxCO6Ou9NhgYYR7Ww4fzCKK17uXty92rmw=",
             "type": "url",
-            "url": "https://blob.superlogical.com/public/rex-app/preview/Rex-0.1.0-2181.dmg"
+            "url": "https://blob.superlogical.com/public/rex-app/preview/Rex-1.0.1-2304.dmg"
         },
-        "version": "0.1.0-2181"
+        "version": "1.0.1-2304"
     },
     "tmux-fzf": {
         "cargoLock": null,
