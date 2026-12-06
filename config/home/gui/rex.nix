@@ -24,7 +24,7 @@ in {
         lightThemeID = "merino-light";
         interfaceStyle = "useTheme";
         terminalFontName = "CaskaydiaCove Nerd Font Mono";
-        terminalFontPointSize = 18;
+        terminalFontPointSize = 20;
         paneDensity = "compact";
         sidebarPosition = "right";
         tabStyle = "vertical";
