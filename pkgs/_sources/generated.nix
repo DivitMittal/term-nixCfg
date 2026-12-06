@@ -5,15 +5,15 @@
 }: {
   herdr-remote = {
     pname = "herdr-remote";
-    version = "051f6e6d7b9ca22d0fc05f125a486546b907659c";
+    version = "3798efce4bc7e538fdbdae31df5b806ddb16c54b";
     src = fetchFromGitHub {
       owner = "dcolinmorgan";
       repo = "herdr-remote";
-      rev = "051f6e6d7b9ca22d0fc05f125a486546b907659c";
+      rev = "3798efce4bc7e538fdbdae31df5b806ddb16c54b";
       fetchSubmodules = false;
-      sha256 = "sha256-tXkN15Y2wQUA9DXR6OeWorYZh67BkG3efiotWjfD908=";
+      sha256 = "sha256-846rAV1SKd+nKnC5J05iscE3Xr4yxBY84RN3xSmBn1w=";
     };
-    date = "2026-11-02";
+    date = "2026-11-28";
   };
   herdr-splits = {
     pname = "herdr-splits";
@@ -37,15 +37,15 @@
   };
   tmux-fzf = {
     pname = "tmux-fzf";
-    version = "2839d6bd0e13b7c5e385e131e4c217917fa73555";
+    version = "ad64bb663096d497a8500469ecc64e9598058242";
     src = fetchFromGitHub {
       owner = "sainnhe";
       repo = "tmux-fzf";
-      rev = "2839d6bd0e13b7c5e385e131e4c217917fa73555";
+      rev = "ad64bb663096d497a8500469ecc64e9598058242";
       fetchSubmodules = false;
-      sha256 = "sha256-UmeqY6qzGpyU64VcSfTIGJLw/l1MrAzWo0G/Lnqy1Ks=";
+      sha256 = "sha256-IIgIv3RaXPebCduuP5VxwdFHYt9epgGRvIVHEQiFU6k=";
     };
-    date = "2026-10-17";
+    date = "2026-11-21";
   };
   zellij-harpoon = {
     pname = "zellij-harpoon";

@@ -152,11 +152,11 @@
     },
     "kolu": {
       "locked": {
-        "lastModified": 1796512073,
-        "narHash": "sha256-7fwty/yFWWe397FE1jsv+5ru3pZZG1VWlC/SYptIBgA=",
+        "lastModified": 1796566152,
+        "narHash": "sha256-0aS0MoBNwZzZj8sNdw5k0GO+xLxceXYBsmsB9KtfnuY=",
         "owner": "juspay",
         "repo": "kolu",
-        "rev": "8edd331b86b22d71259d903d8802aac5a7b41de7",
+        "rev": "7007b56e3322df37e5a8908fa245d3ae7ee2f674",
         "type": "github"
       },
       "original": {
@@ -328,11 +328,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1796366827,
-        "narHash": "sha256-KhtIJ+5vvNJt/80okfCFVNITP6BPgxZiV1N0FJj2Nl8=",
+        "lastModified": 1796569016,
+        "narHash": "sha256-Rz3bPKDJWZY+GCZzI7dbyMq76GmrKA8j5Fs+URMhgyk=",
         "owner": "wez",
         "repo": "wezterm",
-        "rev": "a8bf87e5bcb1135161cb7a86d4e1451ce5c61f38",
+        "rev": "c2c5f3edfa21106c9f2a96d7da6bacf5f214f165",
         "type": "github"
       },
       "original": {
