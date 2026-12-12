@@ -81,6 +81,16 @@ in {
       '';
     };
 
+    axel = {
+      enable = lib.mkEnableOption "Axel agent orchestration for Rex" // {default = true;};
+      package = lib.mkOption {
+        type = lib.types.package;
+        default = pkgs.callPackage ../../../pkgs/darwin/axel-bin/package.nix {inherit sources;};
+        defaultText = lib.literalExpression "pkgs/darwin/axel-bin";
+        description = "Axel CLI package.";
+      };
+    };
+
     amber = {
       enable = lib.mkEnableOption "amber, the Rex plugin manager" // {default = true;};
 
@@ -128,7 +138,10 @@ in {
   };
 
   config = lib.mkIf (cfg.enable && pkgs.stdenv.hostPlatform.isDarwin) {
-    home.packages = [cfg.package] ++ lib.optional cfg.amber.enable cfg.amber.package;
+    home.packages =
+      [cfg.package]
+      ++ lib.optional cfg.amber.enable cfg.amber.package
+      ++ lib.optional cfg.axel.enable cfg.axel.package;
 
     targets.darwin.defaults."com.superlogical.rex" =
       lib.mapAttrs' (name: lib.nameValuePair "Workspace.${name}") cfg.appearance;

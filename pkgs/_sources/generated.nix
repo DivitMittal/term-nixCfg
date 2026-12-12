@@ -33,6 +33,22 @@
       sha256 = "sha256-l5AWHrxLQ8b+wCv1U+0GQapXWjTUNzOHjjLVuaChE6I=";
     };
   };
+  axel-darwin-aarch64 = {
+    pname = "axel-darwin-aarch64";
+    version = "0.3.201";
+    src = fetchurl {
+      url = "https://github.com/lgalabru/axel/releases/download/v0.3.201/axel-0.3.201-aarch64-apple-darwin.tar.gz";
+      sha256 = "sha256-B48NveknJxGaORW81hVayR2dAChXMDWffY0bc0H8rcU=";
+    };
+  };
+  axel-darwin-x86_64 = {
+    pname = "axel-darwin-x86_64";
+    version = "0.3.201";
+    src = fetchurl {
+      url = "https://github.com/lgalabru/axel/releases/download/v0.3.201/axel-0.3.201-x86_64-apple-darwin.tar.gz";
+      sha256 = "sha256-PiP7D8l+kkjnuU4K2V7t40/vzuNYHPkhy02C+1+74FE=";
+    };
+  };
   herdr-core-macos-x86_64 = {
     pname = "herdr-core-macos-x86_64";
     version = "0.1.23";

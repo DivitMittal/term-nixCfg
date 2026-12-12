@@ -41,6 +41,8 @@ Multiplexers managed: **tmux** (native home-manager), **zellij**, **screen**.
 
 ## Rex (macOS)
 
+[Axel](https://github.com/lgalabru/axel) is installed with Rex on Intel and Apple Silicon. With a harness such as Codex or Claude Code on `PATH`, run `axel setup --custom` inside Rex to choose an agent and permissions, then launch `axel`. Set `termNixCfg.rex.axel.enable = false;` to opt out or override `termNixCfg.rex.axel.package` to use another build.
+
 [Rex](https://superlogical.com) is packaged and configured for Darwin (`isDarwin`) in the `gui` home-manager profile:
 
 - **Package (`pkgs/darwin/rex-bin/`)**: Unpacks the signed universal (`x86_64` + `arm64`) preview DMG via `7zz`, installs `Rex.app`, and exposes the bundled `rex` server/CLI binary at `$out/bin/rex`. Also exported as `packages.<darwin>.rex-bin`.

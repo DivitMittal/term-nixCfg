@@ -61,3 +61,13 @@ fetch.url = "https://github.com/rawnly/amber/releases/download/$ver/amber-darwin
 [amber-darwin-arm64]
 src.github = "rawnly/amber"
 fetch.url = "https://github.com/rawnly/amber/releases/download/$ver/amber-darwin-arm64"
+
+[axel-darwin-aarch64]
+src.github = "lgalabru/axel"
+src.prefix = "v"
+fetch.url = "https://github.com/lgalabru/axel/releases/download/v$ver/axel-$ver-aarch64-apple-darwin.tar.gz"
+
+[axel-darwin-x86_64]
+src.github = "lgalabru/axel"
+src.prefix = "v"
+fetch.url = "https://github.com/lgalabru/axel/releases/download/v$ver/axel-$ver-x86_64-apple-darwin.tar.gz"

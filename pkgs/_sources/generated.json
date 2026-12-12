@@ -50,6 +50,36 @@
         },
         "version": "v0.2.2"
     },
+    "axel-darwin-aarch64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "axel-darwin-aarch64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-B48NveknJxGaORW81hVayR2dAChXMDWffY0bc0H8rcU=",
+            "type": "url",
+            "url": "https://github.com/lgalabru/axel/releases/download/v0.3.201/axel-0.3.201-aarch64-apple-darwin.tar.gz"
+        },
+        "version": "0.3.201"
+    },
+    "axel-darwin-x86_64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "axel-darwin-x86_64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-PiP7D8l+kkjnuU4K2V7t40/vzuNYHPkhy02C+1+74FE=",
+            "type": "url",
+            "url": "https://github.com/lgalabru/axel/releases/download/v0.3.201/axel-0.3.201-x86_64-apple-darwin.tar.gz"
+        },
+        "version": "0.3.201"
+    },
     "herdr-core-macos-x86_64": {
         "cargoLock": null,
         "date": null,
