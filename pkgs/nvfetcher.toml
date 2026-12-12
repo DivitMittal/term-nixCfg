@@ -46,3 +46,18 @@ fetch.url = "https://blob.superlogical.com/public/rex-app/preview/Rex-$ver.dmg"
 src.webpage = "https://releases.herdr.dev/core/latest.json"
 src.regex = '"version": *"([0-9]+\.[0-9]+\.[0-9]+)"'
 fetch.url = "https://releases.herdr.dev/core/$ver/herdr-core-macos-x86_64.tar.gz"
+
+# amber (rawnly/amber): lazy.nvim-style plugin manager for Rex. The Lua
+# library comes from the tagged source; the CLI is the prebuilt release
+# binary (Go 1.27 is not in nixpkgs yet). Packaged in pkgs/darwin/amber-bin.
+[amber]
+src.github = "rawnly/amber"
+fetch.github = "rawnly/amber"
+
+[amber-darwin-amd64]
+src.github = "rawnly/amber"
+fetch.url = "https://github.com/rawnly/amber/releases/download/$ver/amber-darwin-amd64"
+
+[amber-darwin-arm64]
+src.github = "rawnly/amber"
+fetch.url = "https://github.com/rawnly/amber/releases/download/$ver/amber-darwin-arm64"

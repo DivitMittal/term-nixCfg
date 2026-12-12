@@ -6,6 +6,25 @@
 }: let
   cfg = config.termNixCfg.rex;
   sources = pkgs.callPackage ../../../pkgs/_sources/generated.nix {};
+
+  # Amber specs are mixed Lua tables (`{ "owner/repo", main = ... }`), which
+  # lib.generators.toLua cannot express, so the positional name is spliced in.
+  amberSpec = spec:
+    if builtins.isString spec
+    then lib.generators.toLua {} spec
+    else let
+      rest = removeAttrs spec ["name"];
+      fields = lib.mapAttrsToList (k: v: "${k} = ${lib.generators.toLua {} v}") rest;
+    in "{ ${lib.concatStringsSep ", " ([(lib.generators.toLua {} spec.name)] ++ fields)} }";
+
+  amberConfig = lib.optionalString cfg.amber.enable ''
+    -- ── amber: plugin manager (https://rawnly.github.io/amber/) ────────────
+    local amber = dofile("${cfg.amber.package}/libexec/amber.lua")
+    amber.setup({
+      plugins = {
+    ${lib.concatMapStrings (s: "    ${amberSpec s},\n") cfg.amber.plugins}  },
+    ${cfg.amber.extraSetup}})
+  '';
 in {
   options.termNixCfg.rex = {
     enable = lib.mkEnableOption "the Rex terminal (app + config)" // {default = true;};
@@ -62,6 +81,45 @@ in {
       '';
     };
 
+    amber = {
+      enable = lib.mkEnableOption "amber, the Rex plugin manager" // {default = true;};
+
+      package = lib.mkOption {
+        type = lib.types.package;
+        default = pkgs.callPackage ../../../pkgs/darwin/amber-bin/package.nix {inherit sources;};
+        defaultText = lib.literalExpression "pkgs/darwin/amber-bin";
+        description = "amber package (Lua library in libexec/, CLI in bin/).";
+      };
+
+      plugins = lib.mkOption {
+        type = with lib.types; listOf (either str (attrsOf anything));
+        default = [];
+        example = lib.literalExpression ''
+          [
+            "alice/rex-projects"
+            {
+              name = "rawnly/smart-splits-backend-rex";
+              main = "smart-splits-rex";
+              opts.resize_amount = 3;
+            }
+          ]
+        '';
+        description = ''
+          amber plugin specs. A string is `owner/repo`; an attrset takes the
+          repo as `name` plus any amber spec option (`main`, `opts`, `version`,
+          `path`, `enabled`, `subdir`, `build`). Run `amber install` after
+          changing this; config load never installs.
+        '';
+      };
+
+      extraSetup = lib.mkOption {
+        type = lib.types.lines;
+        default = "";
+        example = ''actions = { { import = "actions" } },'';
+        description = "Extra Lua fields inserted into the `amber.setup` table.";
+      };
+    };
+
     agentConfig = lib.mkOption {
       type = lib.types.lines;
       default = "";
@@ -70,7 +128,7 @@ in {
   };
 
   config = lib.mkIf (cfg.enable && pkgs.stdenv.hostPlatform.isDarwin) {
-    home.packages = [cfg.package];
+    home.packages = [cfg.package] ++ lib.optional cfg.amber.enable cfg.amber.package;
 
     targets.darwin.defaults."com.superlogical.rex" =
       lib.mapAttrs' (name: lib.nameValuePair "Workspace.${name}") cfg.appearance;
@@ -83,6 +141,7 @@ in {
         }
         // lib.optionalAttrs (host.icon != null) {inherit (host) icon;})}")
       cfg.hosts)
+      amberConfig
       cfg.agentConfig
     ];
   };

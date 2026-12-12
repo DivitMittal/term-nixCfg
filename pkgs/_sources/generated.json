@@ -1,4 +1,55 @@
 {
+    "amber": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "amber",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "rawnly",
+            "repo": "amber",
+            "rev": "v0.2.2",
+            "sha256": "sha256-7onPt4LXLkWBD+BUS+Q2HxXCRwN3kOzU+1XaSoDQx40=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v0.2.2"
+    },
+    "amber-darwin-amd64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "amber-darwin-amd64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-KdSfgySJx+yMduhsKv4DSKhQgL0TCnul3JQ5TVyg9is=",
+            "type": "url",
+            "url": "https://github.com/rawnly/amber/releases/download/v0.2.2/amber-darwin-amd64"
+        },
+        "version": "v0.2.2"
+    },
+    "amber-darwin-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "amber-darwin-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-l5AWHrxLQ8b+wCv1U+0GQapXWjTUNzOHjjLVuaChE6I=",
+            "type": "url",
+            "url": "https://github.com/rawnly/amber/releases/download/v0.2.2/amber-darwin-arm64"
+        },
+        "version": "v0.2.2"
+    },
     "herdr-core-macos-x86_64": {
         "cargoLock": null,
         "date": null,

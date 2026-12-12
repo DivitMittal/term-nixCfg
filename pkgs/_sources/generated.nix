@@ -6,6 +6,33 @@
   dockerTools,
 }:
 {
+  amber = {
+    pname = "amber";
+    version = "v0.2.2";
+    src = fetchFromGitHub {
+      owner = "rawnly";
+      repo = "amber";
+      rev = "v0.2.2";
+      fetchSubmodules = false;
+      sha256 = "sha256-7onPt4LXLkWBD+BUS+Q2HxXCRwN3kOzU+1XaSoDQx40=";
+    };
+  };
+  amber-darwin-amd64 = {
+    pname = "amber-darwin-amd64";
+    version = "v0.2.2";
+    src = fetchurl {
+      url = "https://github.com/rawnly/amber/releases/download/v0.2.2/amber-darwin-amd64";
+      sha256 = "sha256-KdSfgySJx+yMduhsKv4DSKhQgL0TCnul3JQ5TVyg9is=";
+    };
+  };
+  amber-darwin-arm64 = {
+    pname = "amber-darwin-arm64";
+    version = "v0.2.2";
+    src = fetchurl {
+      url = "https://github.com/rawnly/amber/releases/download/v0.2.2/amber-darwin-arm64";
+      sha256 = "sha256-l5AWHrxLQ8b+wCv1U+0GQapXWjTUNzOHjjLVuaChE6I=";
+    };
+  };
   herdr-core-macos-x86_64 = {
     pname = "herdr-core-macos-x86_64";
     version = "0.1.23";
