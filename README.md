@@ -41,6 +41,8 @@ Multiplexers managed: **tmux** (native home-manager), **zellij**, **screen**.
 
 ## Rex (macOS)
 
+[lazyrex](https://github.com/rbobillot/lazyrex) is installed with Rex. Run `lazyrex` to manage local sessions or `lazyrex -S <label>` for a Rex host. Set `termNixCfg.rex.lazyrex.enable = false;` to opt out or override `termNixCfg.rex.lazyrex.package`.
+
 [Axel](https://github.com/lgalabru/axel) is installed with Rex on Intel and Apple Silicon. With a harness such as Codex or Claude Code on `PATH`, run `axel setup --custom` inside Rex to choose an agent and permissions, then launch `axel`. Set `termNixCfg.rex.axel.enable = false;` to opt out or override `termNixCfg.rex.axel.package` to use another build.
 
 [Rex](https://superlogical.com) is packaged and configured for Darwin (`isDarwin`) in the `gui` home-manager profile:

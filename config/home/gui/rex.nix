@@ -91,6 +91,16 @@ in {
       };
     };
 
+    lazyrex = {
+      enable = lib.mkEnableOption "lazyrex, a terminal UI for Rex" // {default = true;};
+      package = lib.mkOption {
+        type = lib.types.package;
+        default = pkgs.callPackage ../../../pkgs/darwin/lazyrex-bin/package.nix {inherit sources;};
+        defaultText = lib.literalExpression "pkgs/darwin/lazyrex-bin";
+        description = "lazyrex CLI package.";
+      };
+    };
+
     amber = {
       enable = lib.mkEnableOption "amber, the Rex plugin manager" // {default = true;};
 
@@ -141,7 +151,8 @@ in {
     home.packages =
       [cfg.package]
       ++ lib.optional cfg.amber.enable cfg.amber.package
-      ++ lib.optional cfg.axel.enable cfg.axel.package;
+      ++ lib.optional cfg.axel.enable cfg.axel.package
+      ++ lib.optional cfg.lazyrex.enable cfg.lazyrex.package;
 
     targets.darwin.defaults."com.superlogical.rex" =
       lib.mapAttrs' (name: lib.nameValuePair "Workspace.${name}") cfg.appearance;

@@ -71,3 +71,13 @@ fetch.url = "https://github.com/lgalabru/axel/releases/download/v$ver/axel-$ver-
 src.github = "lgalabru/axel"
 src.prefix = "v"
 fetch.url = "https://github.com/lgalabru/axel/releases/download/v$ver/axel-$ver-x86_64-apple-darwin.tar.gz"
+
+[lazyrex-darwin-amd64]
+src.github = "rbobillot/lazyrex"
+src.prefix = "v"
+fetch.url = "https://github.com/rbobillot/lazyrex/releases/download/v$ver/lazyrex_$ver_darwin_amd64.tar.gz"
+
+[lazyrex-darwin-arm64]
+src.github = "rbobillot/lazyrex"
+src.prefix = "v"
+fetch.url = "https://github.com/rbobillot/lazyrex/releases/download/v$ver/lazyrex_$ver_darwin_arm64.tar.gz"

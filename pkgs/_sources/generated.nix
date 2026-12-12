@@ -81,6 +81,22 @@
     };
     date = "2026-11-11";
   };
+  lazyrex-darwin-amd64 = {
+    pname = "lazyrex-darwin-amd64";
+    version = "0.2.0";
+    src = fetchurl {
+      url = "https://github.com/rbobillot/lazyrex/releases/download/v0.2.0/lazyrex_0.2.0_darwin_amd64.tar.gz";
+      sha256 = "sha256-SF1+NZQniiNuw0z+4EXkGFK/4KpMc8vQy4ZayDrE3jc=";
+    };
+  };
+  lazyrex-darwin-arm64 = {
+    pname = "lazyrex-darwin-arm64";
+    version = "0.2.0";
+    src = fetchurl {
+      url = "https://github.com/rbobillot/lazyrex/releases/download/v0.2.0/lazyrex_0.2.0_darwin_arm64.tar.gz";
+      sha256 = "sha256-BiQKw04LFtr44lREiebQ7zVzzPd4vj2v6eCMjfUL3Vg=";
+    };
+  };
   rex = {
     pname = "rex";
     version = "1.0.1-2429";
