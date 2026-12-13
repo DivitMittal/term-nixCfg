@@ -3,12 +3,7 @@
   lib,
   ...
 }: let
-  customLib = {
-    mkUvxBin = pkgs: name: args:
-      pkgs.writeShellScriptBin name ''
-        exec ${pkgs.uv}/bin/uv tool run ${args} "$@"
-      '';
-  };
+  customLib = import (inputs.infra-nixCfg + "/lib/custom.nix") {inherit (inputs.nixpkgs) lib;};
 in {
   imports = [inputs.devshell.flakeModule];
 
@@ -16,7 +11,9 @@ in {
     pkgs,
     config,
     ...
-  }: {
+  }: let
+    apm = customLib.mkApmBin pkgs;
+  in {
     devshells.default = {
       devshell = rec {
         name = "term-nixCfg";
@@ -25,6 +22,7 @@ in {
           git-hooks.text = ''
             ${config.pre-commit.installationScript}
           '';
+          apm-init.text = customLib.mkApmInit pkgs apm;
         };
         packages = lib.attrsets.attrValues {
           inherit
@@ -39,7 +37,7 @@ in {
             stylua
             ;
           ## AI context
-          apm = customLib.mkUvxBin pkgs "apm" "--from apm-cli apm";
+          inherit apm;
         };
       };
       commands = [
