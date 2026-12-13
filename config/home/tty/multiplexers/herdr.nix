@@ -28,9 +28,14 @@
 
   # Resolves the on-disk path herdr expects for a given plugin id.
   herdrPluginLinkPath = id: "${config.xdg.dataHome}/herdr/plugins/github/${id}";
+
+  # The herdr TUI is no longer used, so it is switched off. Everything below is
+  # kept; set this to true to bring back herdr, its plugins and their
+  # activation hook. herdr-core (./herdr-core.nix) doesn't depend on it.
+  enableHerdr = false;
 in {
   programs.herdr = {
-    enable = true;
+    enable = enableHerdr;
     # herdr needs Zig 0.16, which nixpkgs does not build for x86_64-darwin.
     # The upstream release ships a native binary for that platform.
     package =
@@ -169,7 +174,7 @@ in {
   #   2. Run `herdr plugin link` for each id so the server's registry knows
   #      about them. The link is idempotent: if herdr is already running and
   #      a plugin is already registered, the command exits 0 without changes.
-  xdg.dataFile = lib.listToAttrs (map
+  xdg.dataFile = lib.mkIf enableHerdr (lib.listToAttrs (map
     (id: {
       name = "herdr/plugins/github/${id}";
       value = {
@@ -181,16 +186,16 @@ in {
           else throw "unknown herdr plugin id: ${id}";
       };
     })
-    herdrPluginIds);
+    herdrPluginIds));
 
   # Call herdr by its store path: home-manager's activation sets its own PATH,
   # which never includes the profile herdr is installed to. And no `exit`:
   # every activation entry runs in one script, so exiting here would skip all
   # later entries, launch agents and systemd units included.
-  home.activation.linkHerdrPlugins = lib.hm.dag.entryAfter ["writeBoundary"] ''
+  home.activation.linkHerdrPlugins = lib.mkIf enableHerdr (lib.hm.dag.entryAfter ["writeBoundary"] ''
     ${lib.concatMapStringsSep "\n" (id: ''
         ${lib.getExe config.programs.herdr.package} plugin link '${herdrPluginLinkPath id}' 2>/dev/null || true
       '')
       herdrPluginIds}
-  '';
+  '');
 }
