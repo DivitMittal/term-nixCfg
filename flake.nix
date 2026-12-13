@@ -56,5 +56,9 @@
     # WezTerm nightly for Linux (see config/home/gui/wezterm.nix). Its nixpkgs
     # isn't followed so builds match what upstream CI pushes to wezterm.cachix.
     wezterm.url = "github:wez/wezterm?dir=nix";
+    infra-nixCfg = {
+      url = "github:DivitMittal/infra-nixCfg";
+      flake = false;
+    };
   };
 }
