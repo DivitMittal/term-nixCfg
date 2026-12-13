@@ -1,6 +1,6 @@
 {self, ...}: {
   flake.homeManagerConfigurations = {
-    # Terminal-only profile: multiplexers (tmux, zellij, screen, herdr, kolu) + ssh.
+    # Terminal-only profile: multiplexers (tmux, zellij, screen, herdr, herdr-core, kolu) + ssh.
     # Imported by infra-nixCfg's tty section (home/tty/imports.nix).
     tty = import ./tty.nix self;
     # GUI/emulator profile: wezterm, kitty, ghostty, macOS Terminal.app.
