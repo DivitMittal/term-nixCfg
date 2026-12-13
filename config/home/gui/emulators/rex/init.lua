@@ -68,6 +68,49 @@ rex.bind("alt+0", "client.tab.goto", { index = 10 })
 -- Sidebar
 rex.bind("alt+t", "client.sidebar.toggle")
 
+-- Config callbacks have no rex.after. Run the timer off the key path.
+-- Only the latest switch can close a sidebar that this helper opened.
+local peek = [=[
+set -e
+umask 077
+zmodload zsh/system
+dir=${TMPDIR:-$HOME/Library/Caches}/rex-peek-$1
+mkdir -p "$dir"
+: >> "$dir/lock"
+collapsed() { [[ $(/usr/bin/defaults read com.superlogical.rex Workspace.sidebarCollapsed) == $1 ]] }
+toggle() { rex -C "$1" do client.sidebar.toggle }
+zsystem flock -f fd "$dir/lock"
+if [[ ! -f $dir/owner ]]; then
+  collapsed 1 || exit 0
+  toggle "$1" || exit 0
+fi
+print -r -- $$ > "$dir/owner"
+zsystem flock -u $fd
+sleep 0.8
+zsystem flock -f fd "$dir/lock"
+[[ -f $dir/owner && $(<"$dir/owner") == $$ ]] || exit 0
+rm "$dir/owner"
+if collapsed 0; then toggle "$1"; fi
+]=]
+
+local function cycle(key, direction)
+  local name = "peek_" .. direction
+  rex.action {
+    name = name,
+    title = "Peek sidebar and switch to " .. direction .. " tab",
+    run = function(ctx)
+      rex.client.queue("client.tab." .. direction)
+      if ctx.client_id then
+        rex.exec.start({ "/bin/zsh", "-fc", peek, name, ctx.client_id }, { detach = true })
+      end
+    end,
+  }
+  rex.bind(key, name)
+end
+
+cycle("ctrl+tab", "next")
+cycle("ctrl+shift+tab", "previous")
+
 -- Session shortcuts
 rex.bind("alt+shift+c", "session.new")
 rex.bind("alt+shift+r", "session.rename")
