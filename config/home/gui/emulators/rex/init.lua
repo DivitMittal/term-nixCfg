@@ -65,6 +65,9 @@ rex.bind("alt+8", "client.tab.goto", { index = 8 })
 rex.bind("alt+9", "client.tab.goto", { index = 9 })
 rex.bind("alt+0", "client.tab.goto", { index = 10 })
 
+-- Sidebar
+rex.bind("alt+t", "client.sidebar.toggle")
+
 -- Session shortcuts
 rex.bind("alt+shift+c", "session.new")
 rex.bind("alt+shift+r", "session.rename")
