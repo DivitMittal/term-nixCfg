@@ -1,7 +1,22 @@
 {
+    "herdr-core-macos-x86_64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "herdr-core-macos-x86_64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-4PtWoe1iCb//CCrXg0TitYR/vjEi21XfNV1bu0wqjjM=",
+            "type": "url",
+            "url": "https://releases.herdr.dev/core/0.1.23/herdr-core-macos-x86_64.tar.gz"
+        },
+        "version": "0.1.23"
+    },
     "herdr-remote": {
         "cargoLock": null,
-        "date": "2026-11-28",
+        "date": "2026-12-08",
         "extract": null,
         "name": "herdr-remote",
         "passthru": null,
@@ -13,12 +28,12 @@
             "name": null,
             "owner": "dcolinmorgan",
             "repo": "herdr-remote",
-            "rev": "3798efce4bc7e538fdbdae31df5b806ddb16c54b",
-            "sha256": "sha256-846rAV1SKd+nKnC5J05iscE3Xr4yxBY84RN3xSmBn1w=",
+            "rev": "44f1a8ae9b52672d941525af8a10a70a40e8fc08",
+            "sha256": "sha256-kopxjBypWaJaDVB1XntNh8GNX+m5PkktsehjyzUtdKs=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "3798efce4bc7e538fdbdae31df5b806ddb16c54b"
+        "version": "44f1a8ae9b52672d941525af8a10a70a40e8fc08"
     },
     "herdr-splits": {
         "cargoLock": null,
@@ -50,11 +65,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-XANjD+gN7QxCO6Ou9NhgYYR7Ww4fzCKK17uXty92rmw=",
+            "sha256": "sha256-QGo1KWFIFp4iekPqobOnb0jELggEQrADFDP3z+Hgy3o=",
             "type": "url",
-            "url": "https://blob.superlogical.com/public/rex-app/preview/Rex-1.0.1-2304.dmg"
+            "url": "https://blob.superlogical.com/public/rex-app/preview/Rex-1.0.1-2338.dmg"
         },
-        "version": "1.0.1-2304"
+        "version": "1.0.1-2338"
     },
     "tmux-fzf": {
         "cargoLock": null,
