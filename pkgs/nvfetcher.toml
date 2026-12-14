@@ -37,3 +37,12 @@ fetch.github = "lmilojevicc/herdr-splits.nvim"
 src.webpage = "https://blob.superlogical.com/public/rex-app/preview/appcast.xml"
 src.regex = 'Rex-(\d+\.\d+\.\d+-\d+)\.dmg'
 fetch.url = "https://blob.superlogical.com/public/rex-app/preview/Rex-$ver.dmg"
+
+# herdr-core (hc) for x86_64-darwin, which nixpkgs doesn't build. herdr-core
+# publishes no GitHub release assets; its CI uploads release archives to
+# releases.herdr.dev only. Version tracks that site's latest.json manifest.
+# Packaged inline in config/home/tty/multiplexers/herdr-core.nix.
+[herdr-core-macos-x86_64]
+src.webpage = "https://releases.herdr.dev/core/latest.json"
+src.regex = '"version": *"([0-9]+\.[0-9]+\.[0-9]+)"'
+fetch.url = "https://releases.herdr.dev/core/$ver/herdr-core-macos-x86_64.tar.gz"
