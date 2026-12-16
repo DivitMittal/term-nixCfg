@@ -65,11 +65,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-QGo1KWFIFp4iekPqobOnb0jELggEQrADFDP3z+Hgy3o=",
+            "sha256": "sha256-5WWGNllGURn83C4hlQsKJSRF2Il62rI+CQrVJ9HIDKM=",
             "type": "url",
-            "url": "https://blob.superlogical.com/public/rex-app/preview/Rex-1.0.1-2338.dmg"
+            "url": "https://blob.superlogical.com/public/rex-app/preview/Rex-1.0.1-2429.dmg"
         },
-        "version": "1.0.1-2338"
+        "version": "1.0.1-2429"
     },
     "tmux-fzf": {
         "cargoLock": null,
