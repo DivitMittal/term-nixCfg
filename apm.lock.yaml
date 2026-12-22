@@ -1,6 +1,75 @@
-lockfile_version: '1'
-generated_at: '2026-06-21T18:01:17.317388+00:00'
+lockfile_version: '4'
+generated_at: '2026-12-22T13:07:55.247481+00:00'
+apm_version: 1.0.0
+manifest_targets:
+- claude
+- codex
+- opencode
 dependencies: []
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/rules/config-context.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:efc1166b9038d600a1093a66b95ac3eb59ae4ab4596c903c1e448350b2c70dc9
+- kind: project-relative
+  target: claude
+  value: .claude/rules/kitty-context.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:0c183fdc0981a2d05904356d7f1161852907e16c40c3a52081d465a472a3b9e7
+- kind: project-relative
+  target: claude
+  value: .claude/rules/project-knowledge.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:ef64647c766ef7c897abca73da245c730856e458253d9b97b043d14b5a55d093
+- kind: project-relative
+  target: claude
+  value: .claude/rules/wezterm-context.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:05240cff960554cc014f5b4e356839572bee48f47d7a480929805dac84103508
+- kind: uri
+  target: mcp
+  value: serena
+  runtime: claude
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:aa9bc32665670cb5f28fe3c2be5f07968eb18bc1c8ca6712df0f7a2ba8a6e633
+- kind: uri
+  target: mcp
+  value: serena
+  runtime: codex
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:6e9e564f1014524d9270ae1f2000ff0a0adcd377465848c915d1a03373d33fc7
+- kind: uri
+  target: mcp
+  value: serena
+  runtime: opencode
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:2e757e221507139d5e5f5a304aa3945bd7cd5e085a713cbaba89311021dd9d8f
 mcp_servers:
 - serena
 mcp_configs:
@@ -18,15 +87,20 @@ mcp_configs:
     - ~/Projects/Cfgs/term-nixCfg/
     registry: false
     command: uvx
+mcp_target_servers:
+  claude:
+  - serena
+  codex:
+  - serena
+  opencode:
+  - serena
 local_deployed_files:
 - .claude/rules/config-context.md
-- .claude/rules/flake-context.md
 - .claude/rules/kitty-context.md
 - .claude/rules/project-knowledge.md
 - .claude/rules/wezterm-context.md
 local_deployed_file_hashes:
   .claude/rules/config-context.md: sha256:efc1166b9038d600a1093a66b95ac3eb59ae4ab4596c903c1e448350b2c70dc9
-  .claude/rules/flake-context.md: sha256:050af73d0523bb5034aa777105906e7c1698a6bdfe65d9f1557c90b4d39bc339
-  .claude/rules/kitty-context.md: sha256:f90726816e1d6bd66493a3b1a905ce36ca769aed7b2a99f9bce37d3328ea6225
+  .claude/rules/kitty-context.md: sha256:0c183fdc0981a2d05904356d7f1161852907e16c40c3a52081d465a472a3b9e7
   .claude/rules/project-knowledge.md: sha256:ef64647c766ef7c897abca73da245c730856e458253d9b97b043d14b5a55d093
-  .claude/rules/wezterm-context.md: sha256:f420d5f6f1f3af461a24f751411e90f204605e1186825909854709aeab9c93f0
+  .claude/rules/wezterm-context.md: sha256:05240cff960554cc014f5b4e356839572bee48f47d7a480929805dac84103508
