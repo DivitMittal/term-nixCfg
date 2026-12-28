@@ -1,10 +1,12 @@
 {
+  lib,
   pkgs,
   hostPlatform,
   config,
   ...
 }: let
   sshDir = "${config.home.homeDirectory}/.ssh";
+  controlDir = "${config.xdg.cacheHome}/ssh";
 in {
   programs.ssh = {
     enable = true;
@@ -65,7 +67,19 @@ in {
         HashKnownHosts = false;
         ServerAliveInterval = 30;
         ServerAliveCountMax = 3;
+        # Multiplex connections over a single socket. %C hashes %l%h%p%r to 40
+        # hex chars, keeping the socket path under macOS's 104-byte sun_path limit.
+        ControlMaster = "auto";
+        ControlPersist = "60m";
+        ControlPath = "${controlDir}/%C";
       };
     };
   };
+
+  # OpenSSH fails to bind the mux socket if its parent directory is missing,
+  # and ssh_config(5) requires it not to be writable by other users.
+  home.activation.sshControlDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    run mkdir -p -m 0700 ${lib.escapeShellArg controlDir}
+    run chmod 0700 ${lib.escapeShellArg controlDir}
+  '';
 }
